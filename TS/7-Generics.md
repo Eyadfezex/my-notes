@@ -7,7 +7,6 @@ Generics are a powerful feature in TypeScript that allow you to write code that 
 Generic types in TypeScript allow you to write objects, functions and classes that work with multiple data types, instead of being limited to a single data type. A generic type is defined using angle brackets `<T>` and can be used as a placeholder for a specific data type.
 
 - **Examples of Generics in TypeScript:**
-
   - Generic Function:
 
   ```ts
@@ -48,7 +47,6 @@ Generic types in TypeScript allow you to write objects, functions and classes th
 Generic constraints in TypeScript allow you to restrict the types that can be used with a generic function, class, or interface. This adds more control and type safety to your code.
 
 - **Concept:**
-
   - By default, generic types in TypeScript can be any data type.
   - Constraints allow you to specify that the generic type parameter must inherit from a certain class, implement a specific interface, or fulfill other conditions.
   - This ensures that the generic code only works with types that have the required functionalities.
