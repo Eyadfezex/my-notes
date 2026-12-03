@@ -2,105 +2,113 @@
 
 ## 1.5 - Matrices
 
-A matrix is an array of numbers arranged in m horizontal rows and n vertical columns.
+A **matrix** is an array of numbers in $m$ rows and $n$ columns. We say $A$ is $m \times n$. If $m = n$, it is a **square** matrix.
 
-We say that A is m × n. If m = n, we call it a square matrix.
-
-**Examples**
-
-$$A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}$$
-
-A has 2 rows and 3 columns, so it is a 2 × 3 matrix (not square).
-
-$$B = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$$
-
-B has 2 rows and 2 columns, so m = n and it is a 2 × 2 square matrix.
+$$A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}\ (2 \times 3), \qquad B = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}\ (2 \times 2,\ \text{square})$$
 
 ---
 
-A diagonal matrix is a square matrix in which every entry off the main diagonal is zero (a_ij = 0 for i ≠ j).
+**Diagonal matrix:** a square matrix with $a_{ij} = 0$ for $i \neq j$.
 
-**Examples**
-
-$$D = \begin{pmatrix} 5 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 7 \end{pmatrix}$$
-
-D is diagonal: only a₁₁, a₂₂, a₃₃ are nonzero.
-
-$$E = \begin{pmatrix} 5 & 1 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 7 \end{pmatrix}$$
-
-E is NOT diagonal, because a₁₂ = 1 is off the diagonal and nonzero.
+$$\begin{pmatrix} 5 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 7 \end{pmatrix} \text{ is diagonal}, \qquad \begin{pmatrix} 5 & 1 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 7 \end{pmatrix} \text{ is not } (a_{12} = 1).$$
 
 ---
 
-The sum of A and B is defined only when A and B have the same number of rows and columns. We add corresponding entries.
+**Sum:** $A + B$ is defined only if $A$ and $B$ have the same size. Add corresponding entries.
 
-**Example (defined)**
-
-$$\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} + \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix} = \begin{pmatrix} 1+5 & 2+6 \\ 3+7 & 4+8 \end{pmatrix} = \begin{pmatrix} 6 & 8 \\ 10 & 12 \end{pmatrix}$$
-
-**Example (not defined)**
-
-A 2 × 2 matrix plus a 2 × 3 matrix is undefined, because the sizes differ.
+$$\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} + \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix} = \begin{pmatrix} 6 & 8 \\ 10 & 12 \end{pmatrix}$$
 
 ---
 
-To multiply A and B, we select row i of A and column j of B, multiply corresponding entries, and add all the products. This gives entry (i, j) of AB.
+**Product:** entry $(i, j)$ of $AB$ is row $i$ of $A$ times column $j$ of $B$ (multiply matching entries, then add).
 
-The product AB is defined only when the number of columns of A equals the number of rows of B.
-
-**Example 1 (2 × 2 times 2 × 2)**
+$AB$ is defined only if (columns of $A$) = (rows of $B$). If $A$ is $m \times p$ and $B$ is $p \times n$, then $AB$ is $m \times n$.
 
 $$\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix} = \begin{pmatrix} 1\cdot5+2\cdot7 & 1\cdot6+2\cdot8 \\ 3\cdot5+4\cdot7 & 3\cdot6+4\cdot8 \end{pmatrix} = \begin{pmatrix} 19 & 22 \\ 43 & 50 \end{pmatrix}$$
 
-**Example 2 (2 × 3 times 3 × 2 gives 2 × 2)**
+**What about $BA$?** In general $AB \neq BA$. There are four cases:
 
-$$\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix} 1\cdot1+2\cdot2+3\cdot0 & 1\cdot0+2\cdot1+3\cdot3 \\ 4\cdot1+5\cdot2+6\cdot0 & 4\cdot0+5\cdot1+6\cdot3 \end{pmatrix} = \begin{pmatrix} 5 & 11 \\ 14 & 23 \end{pmatrix}$$
+1. $BA$ is not defined (when $n \neq m$).
+2. $BA$ is defined but has a different size, so $AB \neq BA$ (when $n = m$, $p \neq m$).
+3. Same size but not equal. Example: with the matrices above, $BA = \begin{pmatrix} 23 & 34 \\ 31 & 46 \end{pmatrix} \neq AB$.
+4. $AB = BA$ (special cases). We say $A$ and $B$ **commute**. Examples: any square matrix with $I$, or two diagonal matrices of the same size.
 
-Here the inner sizes match (3 and 3), and the outer sizes (2 and 2) give the size of the result.
+---
 
-**Note: order matters.** In general AB ≠ BA. Using the matrices from Example 1 in reverse order:
+**Identity matrix** $I_n$: the $n \times n$ diagonal matrix with all diagonal entries 1.
 
-$$\begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix} \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} = \begin{pmatrix} 23 & 34 \\ 31 & 46 \end{pmatrix} \neq \begin{pmatrix} 19 & 22 \\ 43 & 50 \end{pmatrix}$$
+$$I_3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad I_m A = A I_n = A \quad (A \text{ is } m \times n)$$
 
-**Properties of matrix multiplication**
+---
 
-If A is m × p and B is p × n, then AB is defined and is m × n.
+**Matrix powers** (square matrices only): $A^p = \underbrace{A \cdots A}_{p \text{ factors}}$ and $A^0 = I_n$.
 
-What about BA? B is p × n and A is m × p, so BA is defined only when n = m. There are four cases:
+Laws: $A^q A^p = A^{q+p}$ and $(A^q)^p = A^{pq}$.
 
-1. **BA is not defined** (when n ≠ m).
-2. **BA is defined but has a different size than AB** (when n = m but p ≠ m). Then AB is m × m and BA is p × p, so AB ≠ BA.
-3. **AB and BA have the same size but are not equal** (when m = n = p).
-4. **AB = BA** (this happens only in special cases).
+Example: for $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, we get $A^x = \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}$ (special to this matrix).
 
-**Example for case 1** (BA not defined)
+**Warning:** $(AB)^p = A^p B^p$ fails in general, since $ABAB \neq AABB$. It holds only when $AB = BA$.
 
-$$A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}\ (2 \times 3), \quad B = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix}\ (3 \times 1)$$
+---
 
-$$AB = \begin{pmatrix} 1+0+6 \\ 4+0+12 \end{pmatrix} = \begin{pmatrix} 7 \\ 16 \end{pmatrix}\ (2 \times 1)$$
+**Transpose:** if $A = [a_{ij}]$ is $m \times n$, then $A^T = [a^T_{ij}]$ is $n \times m$, where $a^T_{ij} = a_{ji}$. It is $A$ with rows and columns interchanged.
 
-BA would be (3 × 1)(2 × 3). Since 1 ≠ 2, BA is not defined.
+$$\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}^T = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix}$$
 
-**Example for case 2** (different sizes)
+---
 
-$$A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}\ (2 \times 3), \quad B = \begin{pmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 3 \end{pmatrix}\ (3 \times 2)$$
+$(A^T)^T=A$, $(A+B)^T=A^T+B^T$,$(AB)^T=B^T \times A^T$
 
-$$AB = \begin{pmatrix} 5 & 11 \\ 14 & 23 \end{pmatrix}\ (2 \times 2), \quad BA = \begin{pmatrix} 1 & 2 & 3 \\ 6 & 9 & 12 \\ 12 & 15 & 18 \end{pmatrix}\ (3 \times 3)$$
+and if matrix $A = [a_{ij}]$ and $A^T=A$ it's called a symmetric matrix, and it's must be a square matrix and it's must be $a_{ij}=a_{ji}$
 
-AB is 2 × 2 and BA is 3 × 3, so they cannot be equal.
+---
 
-**Example for case 3** (same size, not equal)
+**Multiplicative inverse**
 
-$$A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}, \quad B = \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix}$$
+If A and B are $n \times n$ matrices, B is an inverse of A if $AB = I_n$ and $BA = I_n$. We write $B = A^{-1}$.
 
-$$AB = \begin{pmatrix} 19 & 22 \\ 43 & 50 \end{pmatrix}, \quad BA = \begin{pmatrix} 23 & 34 \\ 31 & 46 \end{pmatrix}$$
+**Test for a 2×2 matrix**
 
-Both are 2 × 2, but AB ≠ BA.
+Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$.
 
-**Example for case 4** (AB = BA)
+- If $ad - bc \neq 0$, A is invertible and
 
-$$A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}, \quad B = \begin{pmatrix} 3 & 4 \\ 4 & 3 \end{pmatrix}$$
+$$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix} $$
 
-$$AB = \begin{pmatrix} 11 & 10 \\ 10 & 11 \end{pmatrix} = BA$$
+- If $ad - bc = 0$, A has no inverse.
 
-When AB = BA, we say A and B **commute**. Two common examples are any square matrix with the identity matrix (AI = IA = A), and any two diagonal matrices of the same size.
+**Example:** $\begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$ has $ad - bc = 1 \neq 0$, so $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$.
+
+---
+
+**Boolean matrices**
+
+A Boolean (bit) matrix is an $m \times n$ matrix whose entries are all 0 or 1.
+
+**Join and meet** (A and B must be the same size)
+
+- Join $A \vee B = [c_{ij}]$: $c_{ij} = 1$ if $a_{ij} = 1$ **or** $b_{ij} = 1$, otherwise 0.
+- Meet $A \wedge B = [d_{ij}]$: $d_{ij} = 1$ if $a_{ij} = 1$ **and** $b_{ij} = 1$, otherwise 0.
+
+These compare entries instead of adding them.
+
+**Example:** $A = \begin{pmatrix} 1&0&1 \\ 0&1&1 \\ 1&1&0 \\ 0&0&0 \end{pmatrix}$, $B = \begin{pmatrix} 1&1&0 \\ 1&0&1 \\ 0&0&1 \\ 1&1&0 \end{pmatrix}$
+
+$A \vee B = \begin{pmatrix} 1&1&1 \\ 1&1&1 \\ 1&1&1 \\ 1&1&0 \end{pmatrix}$, $A \wedge B = \begin{pmatrix} 1&0&0 \\ 0&0&1 \\ 0&0&0 \\ 0&0&0 \end{pmatrix}$
+
+**Boolean product** ($A$ is $m \times p$, $B$ is $p \times n$, result is $m \times n$)
+
+$c_{ij} = 1$ if $a_{ik} = 1$ and $b_{kj} = 1$ for **some** $k$, otherwise 0.
+
+To find $c_{ij}$, put row $i$ of A beside column $j$ of B. If any pair of corresponding entries is (1, 1), then $c_{ij} = 1$. Otherwise $c_{ij} = 0$.
+
+**Example:** $A = \begin{pmatrix} 1&1&0 \\ 0&1&0 \\ 1&1&0 \\ 0&0&1 \end{pmatrix}$, $B = \begin{pmatrix} 1&0&0&0 \\ 0&1&1&0 \\ 1&0&1&1 \end{pmatrix}$
+
+$A \odot B = \begin{pmatrix} 1&1&1&0 \\ 0&1&1&0 \\ 1&1&1&0 \\ 1&0&1&1 \end{pmatrix}$
+
+**Theorem 5** (properties)
+
+1. Commutative: $A \vee B = B \vee A$, $A \wedge B = B \wedge A$
+2. Associative: $(A \vee B) \vee C = A \vee (B \vee C)$, and likewise for $\wedge$
+3. Distributive: $A \wedge (B \vee C) = (A \wedge B) \vee (A \wedge C)$, and $A \vee (B \wedge C) = (A \vee B) \wedge (A \vee C)$
+4. The Boolean product is associative: $(A \odot B) \odot C = A \odot (B \odot C)$
